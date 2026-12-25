@@ -1,5 +1,5 @@
 title: Spatial Database Design
-description: Prof. Hachadoorian | Fall 2025
+description: Prof. Hachadoorian | Spring 2027
 # theme: jekyll-theme-cayman
 # theme: jekyll-theme-slate
 # theme: jekyll-theme-merlot
@@ -17,7 +17,7 @@ defaults:
       type: "pages"
     values:
       title: Spatial Database Design
-      subtitle: Fall 2025
+      subtitle: Spring 2027
       layout: page
       show_sidebar: false
       menubar: course_menu

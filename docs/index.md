@@ -1,6 +1,6 @@
 Meeting:
 
-* Thursday 5:30-8pm, Gladfelter 341
+* Tuesday 5:30-8pm, Gladfelter 341
 
 Instructor Info:
 
@@ -10,7 +10,7 @@ Instructor Info:
 * Office Hours:
     * Monday 2:30-3:30pm (virtual only)
     * Tuesday 2:30-3:30 (office + virtual)
-    * Thursday 2:30-3:30
+    * Wednesday 2:30-3:30
 
 # Overview
 
@@ -18,7 +18,7 @@ Instructor Info:
 
 This course is an introduction to the design and management of spatial databases. The relational database model underlies most modern databases. Because of increasing demand to store, analyze, and display geographic data, many major RDBMSes have added spatial features. The course will begin with (nonspatial) database theory and practice, including SQL (Structured Query Language, the language specification that underlies most RDBMSes), the database design process, normalization, and entity-relationship diagramming. It will then move on to spatial data types, spatial indexing, and spatial querying. Specific issues related to spatial data storage, including denormalization, will be addressed.
 
-The course will use PostGIS, a spatial extension to the open source PostgreSQL RDBMS. SQL and the SQL/MM Spatial extension, moreso than other programming languages, are widely adopted standards, and the use of any particular implementation will introduce skills that will be directly portable to other implementations, including Oracle, SQL Server, and SpatiaLite/SQLite.
+The course will use PostGIS, a spatial extension to the open source PostgreSQL RDBMS. SQL and the SQL/MM Spatial extension, moreso than other programming languages, are widely adopted standards, and the use of any particular implementation will introduce skills that will be directly portable to other implementations, including Oracle, SQL Server, and SQLite/SpatiaLite.
 
 At the end of the course students are expected to know how to design relational and object-relational schemas for GIS databases, implement database designs in spatial database management systems (RDBMS), and retrieve and manage spatial data in a GIS database. If time permits, we will also discuss recent trends such as unstructured data and column-oriented databases.
 
@@ -59,7 +59,7 @@ The PostgreSQL Documentation is an excellent example of clear, readable software
     * Assignment 1 (Basic ERD) Due
 * Week 7
     * Spatial Relationships
-    * Assignment 2 (Normalizing the Open Source Shakespeare Database) Due
+    * Assignment 2 (Social Movie Reviews) Due
 * Week 8
     * Proximity Analysis
     * Term Project: Milestone 2 Due
@@ -101,11 +101,11 @@ Database Design Assignments (3)
 : 69 base score
 : Ungraded - Practice ERD
 : 10 points - Basic ERD with LucidChart
-: 10 points - Normalizing the Open Source Shakespeare Database
+: 10 points - Adding Social Movie Reviews to the Movie Database
 : 10 points - ETL Processes
 
 Student-Led Tutorial
-: 70-100 points. The tutorial is a skills workshop developed and presented by teams of 3-4 students based on topics discussed in class. The tutorial is awarded up to 30 points based on written materials (a workbook) and presentation..
+: 70-100 points. The tutorial is a skills workshop developed and presented by teams of 3-4 students based on topics discussed in class. The tutorial is awarded up to 30 points based on written materials (a workbook) and presentation.
 
 Term Project
 : 50 base score
