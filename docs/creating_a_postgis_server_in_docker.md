@@ -9,26 +9,26 @@ If not,
 1. [Get Docker](https://docs.docker.com/get-docker/) as appropriate for your OS.
 2. [Register](https://hub.docker.com/signup) on Docker Hub.
 
-> **NOTE:** When you first run Docker Desktop, you may get a notice that WSL (Windows Subsystem for Linux) needs to be upgraded. Open Windows PowerShell and run `wsl.exe --update` at the command line.
+> **NOTE:** When you first run Docker Desktop, you may get a notice that WSL (Windows Subsystem for Linux) needs to be upgraded. Open Windows Terminal and run `wsl.exe --update` at the command line.
 
 # Create a PostGIS Container
 
-We will use the PostGIS images maintained at <https://hub.docker.com/r/kartoza/postgis/>. Begin by opening a terminal. Remember that you can use the up and down arrows in the terminal to cycle through recently used commands. If you are working on Windows, I recommend using Windows PowerShell instead of Command Prompt because PowerShell will remember your commands from previous terminal sessions.
+We will use the PostGIS images maintained at <https://hub.docker.com/r/kartoza/postgis/>. Begin by opening a terminal (called Windows Terminal on Windows, or just Terminal on Mac). Remember that you can use the up and down arrows in the terminal to cycle through recently used commands. If you are working on Windows, I recommend *not* using the Command Prompt (an older terminal application) because it will not remember your commands from previous sessions.
 
 Each step is explained below, followed by a command. You should type or paste each command into the terminal and hit Enter after each one.
 
 First, copy the latest PostGIS container image from Docker Hub (this requires an internet connection):
 
 ```sh
-docker pull kartoza/postgis:latest
+docker pull kartoza/postgis:17-3.5
 ```
 
-Note that the `:latest` tag is not strictly necessary. If you leave it off, the latest version will be pulled. However, `latest` has sometimes been quite old. In some semesters, I may instruct you to replace `latest` with a specific version number.
+Note that the `:17-3.5` tag is strictly necessary. If you leave it off, the latest version will be pulled (currently Postgresql 19 and PostGIS 3.7). For this semester I want to use a slightly older version.
 
 Create the docker image:
 
 ```sh
-docker create --name my_postgis -p 5433:5432 -e POSTGRES_PASS=docker kartoza/postgis:latest
+docker create --name my_postgis -p 5433:5432 -e POSTGRES_PASS=docker kartoza/postgis:17-3.5
 ```
 
 Some remarks:
@@ -36,7 +36,7 @@ Some remarks:
 * `--name my_postgis`: The name my_postgis is arbitrary. You can use another name for the container.
 * `-p 5433:5432`: The PostgreSQL server must listen on a specific port for client connections. `5432` is the default Postgres port. If you are already running a native Postgres server on the same machine, `5432` is probably already in use. The `5433` port on `localhost` is mapped to port `5432` (the usual Postgres port) in the container.
 * `-e POSTGRES_PASS=docker`: This sets the Postgres password for the `docker` user to `docker`. Note that the Kartoza container documentation is inconsistent on this. It says that the password should automatically be `docker`, but also says that it is generated randomly if omitted. In practice, I found that `docker` did not work *and* the randomly generated password in the Docker logs also did not work, so we are setting the password explicitly.
-* `kartoza/postgis:latest` is the name of the container image we previously pulled. Note that if you don't pull the image first, it will be downloaded when you run docker create. If you leave off the tag, it will pull the image with the `latest` tag anyway. In semesters where I instruct you to pull a specific version, make sure to use the version tag here as well.
+* `kartoza/postgis:17-3.5` is the name of the container image we previously pulled. Note that if you don't pull the image first, it will be downloaded when you run docker create. If you leave off the tag, it will pull the image with the `latest` tag, so make sure to use the correct version tag here.
 
 Now that the container has been created and named, starting it is easy:
 
