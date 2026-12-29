@@ -3,23 +3,33 @@
 
 ## Part 1 – Querying with table JOINs
 
-This week's exercise will continue using the Shakespeare database. Now that you know how to do joins, assume that all answers should include the formal names of characters, plays, etc., not just the abbreviated names found in the keys.
+This week's exercise will continue using the movie database. Now that you know how to do joins, assume that all answers should include the names of films, people, etc., not just the ID numbers found in the keys.
 
-Use table aliases to improve the readability of your queries. You can refer to the following ERD to understand relationships among the tables.
+Several questions use IMDb ratings, which are in the `imdb_rating` table. If you do not have that table, see [Uploading the Movie Database](../upload_moviedb).
 
-![](../images/shakespeare_erd.png)
+Use table aliases to improve the readability of your queries. You can view the Entity-Relationship Diagram (ERD) in DBeaver to understand relationships among the tables.
 
-1. What are the titles of all the plays with a scene that happens in a "churchyard"?
-2. What are the character names, play titles and full text for any line where a character mentions the word "university".
-3. Which plays have 60 or more characters? Give the play name and the number of characters; sort the results from most to least characters.
-4. Some characters have no lines.
-    1. Confirm that some characters have no lines by returning a list of the names of characters with a speech count of 0. (This is a single table query.)
-    2. Return a list of names of characters that do not appear in the `paragraph` table (and therefore have no lines).
+1. What are the titles of all the films that have a keyword containing the word "lighthouse"? Show the title, release date, and IMDb average rating, from the highest to the lowest rated. List each film only once.
+1. What are the actor names, film titles, character names and IMDb ratings for any librarian character in a film with an IMDb average rating of at least 7.5 and at least 10,000 IMDb votes?
+1. Which people have directed 40 or more films? Give the director's name and the number of films; sort the results from most to least films.
+1. Some people in the database have no acting credits.
+    1. Return the `person_id` and name of everyone who does not appear in the `cast_credit` table, using an outer join.
+    2. Return the same information without using a join, using `NOT EXISTS` (or `EXCEPT`).
     3. Confirm that these two resultsets are the same.
-5. List the character, act number (`section`) and number of lines (rows in `paragraph` table) for any character who has 30 lines or more in any single act of 12th Night. Do not include the character "(stage directions)" in your result. Sort the results by act then by number of lines.
-6. You will notice that the `work` table contains columns for `totalwords` and `totalparagraphs`. But can't we derive those values from the entries in the `paragraph` table?
-    1. Write a query which returns `title`, `totalwords`, and `totalparagraphs` columns from the `work` table and the same values calculated from the `paragraph` table using aggregate functions. **HINT:** This will require a `GROUP BY` clause.
-    2. Eyeballing the resultset should suggest that the stored and calculated values are the same. Confirm that by writing a query which returns only those rows where the stored and calculated values are not equal, for either word count or paragraph count. **HINT:** This will require a `HAVING` clause.
+
+    **NOTE:** If you use a `FULL JOIN` to compare the resultsets, you may get the error `could not resize shared memory segment`. Run the following line before your query to turn off parallel query processing:
+
+        SET max_parallel_workers_per_gather = 0;
+
+    and run this line afterward to restore the default:
+
+        RESET max_parallel_workers_per_gather;
+
+1. How many actors have played James Bond in the films of the "James Bond Collection", and how many of those films did each one appear in as Bond? Do not count uncredited roles. Sort the results from most to least films, then by name.
+1. List the actor name, number of films, and average IMDb rating of those films for any actor who appears in 5 or more films of the "James Bond Collection". Do not count uncredited roles. Sort the results from most to least films, then by name.
+1. The `film` table contains a TMDB user rating (`vote_average`), and the `imdb_rating` table contains an IMDb user rating (`average_rating`). Do the two audiences agree about the work of different directors?
+    1. Write a query which returns each director's name, number of films, average TMDB rating, and average IMDb rating. Only include films with at least 100 votes on TMDB (`vote_count`) and at least 100 votes on IMDb (`num_votes`), and only include directors with 10 or more such films.
+    2. Modify the query to return only those directors for whom the two average ratings differ by more than 0.5 points, in either direction. **HINT:** This will require an additional condition in the `HAVING` clause.
 
 ## Part 2 – Entity-Relationship Diagrams
 
