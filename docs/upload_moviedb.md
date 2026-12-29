@@ -8,6 +8,7 @@ These instructions assume that you have already followed the instructions on thi
 4. Hit the Start button. The upload should take 5-10 minutes.
 5. Find the downloaded scripts in Windows Explorer. Click in the location bar and copy the path to the containing folder.
 6. Open `imdb.sql` in a text editor. Find line 30, beginning `\cd`. Paste the path you copied onto that line. Unfortunately you have to replace all the backslashes (`\`) in the path with forward slashes {`/`}. If there are spaces in the path, you will have to surround the path with single quotes (`'`). For example, on my laptop after pasting, the line looks like:
+        
         \cd 'C:/Users/tug30201/Documents/Teaching/GIS/Spatial Database Design/data/Movie Databases/IMDb'
 7. Save and close the file.
 8. Again right-click on GIS and choose Tools -> Execute script.
