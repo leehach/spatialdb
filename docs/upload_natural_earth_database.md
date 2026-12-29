@@ -1,6 +1,6 @@
 # Uploading the Natural Earth Database to PostGIS
 
-These instructions assume that you have followed the instructions on this site to [create a PostGIS server in Docker](creating_a_postgis_server_in_docker.md). If you are using a different PostGIS server, you will need to modify the connection string to connect to your actual database.
+These instructions assume that you have already followed the instructions on this site to [create a PostGIS server in Docker](creating_a_postgis_server_in_docker.md). If you are using a different PostGIS server, you will need to modify the connection string to connect to your actual database.
 
 This also assumes that you have `ogr2ogr` installed. On Windows, this can be installed as part of OSGeo4W. (The PSM laptops already have OSGeo4W installed.) Instructions for Mac/Linux will vary.
 
